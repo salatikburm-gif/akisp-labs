@@ -1,0 +1,18 @@
+Breakpoint 1 at 0x401012: file symmetry.s, line 17.
+Breakpoint 2 at 0x40102c: file symmetry.s, line 28.
+left=7 right=7 pairs_left=5
+left=0 right=0 pairs_left=4
+left=42 right=42 pairs_left=3
+left=4294967295 right=4294967295 pairs_left=2
+left=15 right=15 pairs_left=1
+AL=1 result=1
+1
+[Inferior 1 (process 17) exited normally]
+
+Program stopped.
+_start () at symmetry.s:12
+12	    lea rsi, [rip + array]
+left=7 right=8 pairs_left=5
+AL=0 result=0
+0
+[Inferior 1 (process 20) exited normally]

@@ -1,0 +1,6 @@
+*.o
+/1_ASM/symmetry
+/2_C_ASM/matrix
+~$*
+__pycache__/
+desktop.ini

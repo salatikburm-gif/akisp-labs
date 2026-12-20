@@ -1,0 +1,42 @@
+Вариант 7 • обе части
+
+1. Запусти Docker Desktop и дождись готовности движка.
+2. Открой run.cmd двойным щелчком. Образ akisp-v7 уже собран на этом ПК.
+   Скрипт пересоберёт обе программы и покажет ход выполнения в GDB.
+3. Первая программа выводит 1. Затем GDB проверяет исходный массив и
+   меняет последнее число с 7 на 8 только в памяти второго процесса.
+   Ответ станет 0. Для своих данных замени десять чисел после array:
+   в 1_ASM\symmetry.s и снова запусти run.cmd.
+4. Пример для второй программы: в папке «лабы акисп» открой PowerShell.
+   После запуска run.cmd выполни:
+   docker run --rm -v "${PWD}\2_C_ASM:/lab" akisp-v7 ./matrix 3 2 4 -9 9
+   Здесь A — 3×2, B — 2×4, значения от −9 до 9 включительно.
+   Для повторения примера из отчёта укажи 2 3 2 -5 5 7. Последнее число —
+   начальное значение генератора. Без него используется текущее время.
+   Для независимой проверки:
+   docker run --rm -v "${PWD}\2_C_ASM:/lab" akisp-v7 python check.py
+
+Пошаговая отладка в PowerShell после сборки (по одной строке):
+   docker run --rm -it --cap-add=SYS_PTRACE -v "${PWD}\1_ASM:/lab" akisp-v7 gdb -q ./symmetry
+   set disable-randomization off
+   set disassembly-flavor intel
+   break pair_loop
+   break show_result
+   run
+   x/10uw &array
+   info registers rsi rdi ecx
+   continue
+   Повторяй continue до show_result, затем x/1ub &result и continue. Выход: quit.
+
+   docker run --rm -it --cap-add=SYS_PTRACE -v "${PWD}\2_C_ASM:/lab" akisp-v7 gdb -q ./matrix
+   set disable-randomization off
+   set disassembly-flavor intel
+   break accumulated
+   run 2 3 2 -5 5 7
+   info registers rcx rax r10 r11
+   continue
+   Для одной инструкции — stepi. Чтобы закончить: disable, затем continue и quit.
+
+В Linux x86-64 с GCC, binutils, glibc и GDB достаточно выполнить sh run.sh
+из каталога каждой части. Файлы trace.txt — вывод GDB для примеров в отчётах.
+Перед сдачей заполни титульные листы и сверь оформление с шаблоном SmartLMS.
